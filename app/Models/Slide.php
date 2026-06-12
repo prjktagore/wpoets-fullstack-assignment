@@ -10,6 +10,6 @@ class Slide extends Model
         'tab_name',
         'title',
         'description',
-        'image'
+        'image',
     ];
 }

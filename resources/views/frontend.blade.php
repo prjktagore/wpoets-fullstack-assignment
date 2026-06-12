@@ -4,83 +4,94 @@
 
 <div class="container py-5">
 
-<!-- MOBILE VIEW -->
+    @if($tabs->isEmpty())
+        <div class="alert alert-info">
+            No slides available.
+        </div>
+    @endif
 
-<div class="d-block d-md-none">
+    <!-- MOBILE VIEW -->
 
-    <div class="accordion" id="mobileAccordion">
+    <div class="d-block d-md-none">
 
-        @foreach($tabs as $key => $tab)
+        <div class="accordion" id="mobileAccordion">
 
-        <div class="accordion-item">
+            @foreach($tabs as $key => $tab)
 
-            <h2 class="accordion-header">
+            <div class="accordion-item">
 
-                <button
-                    class="accordion-button {{ $key != 0 ? 'collapsed' : '' }}"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapse{{ $key }}">
+                <h2 class="accordion-header">
 
-                    {{ $tab->tab_name }}
+                    <button
+                        class="accordion-button {{ $key != 0 ? 'collapsed' : '' }}"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapse{{ $key }}">
 
-                </button>
+                        {{ $tab->tab_name }}
 
-            </h2>
+                    </button>
 
-            <div
-                id="collapse{{ $key }}"
-                class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}"
-                data-bs-parent="#mobileAccordion">
+                </h2>
 
-                <div class="accordion-body">
+                <div
+                    id="collapse{{ $key }}"
+                    class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }}"
+                    data-bs-parent="#mobileAccordion">
 
-                    <div id="mobileCarousel{{ $key }}"
-                         class="carousel slide">
+                    <div class="accordion-body">
 
-                        <div class="carousel-inner">
+                        <div id="mobileCarousel{{ $key }}"
+                             class="carousel slide">
 
-                            @foreach($slides[$tab->tab_name] as $slideKey => $slide)
+                            <div class="carousel-inner">
 
-                            <div class="carousel-item {{ $slideKey == 0 ? 'active' : '' }}">
+                                @foreach($slides[$tab->tab_name] ?? collect() as $slideKey => $slide)
 
-                                <img
-                                    src="{{ asset($slide->image) }}"
-                                    class="img-fluid square-image mb-3">
+                                <div class="carousel-item {{ $slideKey == 0 ? 'active' : '' }}">
 
-                                <h4>{{ $slide->title }}</h4>
+                                    <img
+                                        src="{{ asset($slide->image) }}"
+                                        alt="{{ $slide->title }}"
+                                        class="img-fluid square-image mb-3">
 
-                                <p>{{ $slide->description }}</p>
+                                    <h4>{{ $slide->title }}</h4>
+
+                                    <p>{{ $slide->description }}</p>
+
+                                </div>
+
+                                @endforeach
 
                             </div>
 
-                            @endforeach
+                            @if(($slides[$tab->tab_name] ?? collect())->count() > 1)
+
+                            <button
+                                class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#mobileCarousel{{ $key }}"
+                                data-bs-slide="prev"
+                                aria-label="Previous slide">
+
+                                <span class="carousel-control-prev-icon"></span>
+
+                            </button>
+
+                            <button
+                                class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#mobileCarousel{{ $key }}"
+                                data-bs-slide="next"
+                                aria-label="Next slide">
+
+                                <span class="carousel-control-next-icon"></span>
+
+                            </button>
+
+                            @endif
 
                         </div>
-
-                        @if(count($slides[$tab->tab_name]) > 1)
-
-                        <button
-                            class="carousel-control-prev"
-                            type="button"
-                            data-bs-target="#mobileCarousel{{ $key }}"
-                            data-bs-slide="prev">
-
-                            <span class="carousel-control-prev-icon"></span>
-
-                        </button>
-
-                        <button
-                            class="carousel-control-next"
-                            type="button"
-                            data-bs-target="#mobileCarousel{{ $key }}"
-                            data-bs-slide="next">
-
-                            <span class="carousel-control-next-icon"></span>
-
-                        </button>
-
-                        @endif
 
                     </div>
 
@@ -88,129 +99,129 @@
 
             </div>
 
-        </div>
+            @endforeach
 
-        @endforeach
+        </div>
 
     </div>
 
-</div>
+    <!-- DESKTOP VIEW -->
 
-<!-- DESKTOP VIEW -->
+    <div class="d-none d-md-block">
 
-<div class="d-none d-md-block">
+        <div class="row">
 
-    <div class="row">
+            <div class="col-md-3">
 
-        <div class="col-md-3">
+                <div class="nav flex-column nav-pills">
 
-            <div class="nav flex-column nav-pills">
+                    @foreach($tabs as $key => $tab)
 
-                @foreach($tabs as $key => $tab)
+                    <button
+                        class="nav-link mb-3 {{ $key == 0 ? 'active' : '' }}"
+                        data-bs-toggle="pill"
+                        data-bs-target="#tab{{ $key }}"
+                        type="button">
 
-                <button
-                    class="nav-link mb-3 {{ $key == 0 ? 'active' : '' }}"
-                    data-bs-toggle="pill"
-                    data-bs-target="#tab{{ $key }}"
-                    type="button">
+                        {{ $tab->tab_name }}
 
-                    {{ $tab->tab_name }}
+                    </button>
 
-                </button>
+                    @endforeach
 
-                @endforeach
+                </div>
 
             </div>
 
-        </div>
+            <div class="col-md-9">
 
-        <div class="col-md-9">
+                <div class="tab-content">
 
-            <div class="tab-content">
+                    @foreach($tabs as $key => $tab)
 
-                @foreach($tabs as $key => $tab)
+                    <div
+                        class="tab-pane fade {{ $key == 0 ? 'show active' : '' }}"
+                        id="tab{{ $key }}">
 
-                <div
-                    class="tab-pane fade {{ $key == 0 ? 'show active' : '' }}"
-                    id="tab{{ $key }}">
+                        <div id="mainCarousel{{ $key }}"
+                             class="carousel slide">
 
-                    <div id="mainCarousel{{ $key }}"
-                         class="carousel slide">
+                            <div class="carousel-inner">
 
-                        <div class="carousel-inner">
+                                @foreach($slides[$tab->tab_name] ?? collect() as $slideKey => $slide)
 
-                            @foreach($slides[$tab->tab_name] as $slideKey => $slide)
+                                <div class="carousel-item {{ $slideKey == 0 ? 'active' : '' }}">
 
-                            <div class="carousel-item {{ $slideKey == 0 ? 'active' : '' }}">
+                                    <div class="row align-items-center slider-row">
 
-                                <div class="row align-items-center slider-row">
+                                        <div class="col-md-6">
 
-                                    <div class="col-md-6">
+                                            <div class="content-box">
 
-                                        <div class="content-box">
+                                                <h2>{{ $slide->title }}</h2>
 
-                                            <h2>{{ $slide->title }}</h2>
+                                                <p>{{ $slide->description }}</p>
 
-                                            <p>{{ $slide->description }}</p>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-md-6 text-center">
+
+                                            <img
+                                                src="{{ asset($slide->image) }}"
+                                                alt="{{ $slide->title }}"
+                                                class="img-fluid square-image">
 
                                         </div>
 
                                     </div>
 
-                                    <div class="col-md-6 text-center">
-
-                                        <img
-                                            src="{{ asset($slide->image) }}"
-                                            class="img-fluid square-image">
-
-                                    </div>
-
                                 </div>
+
+                                @endforeach
 
                             </div>
 
-                            @endforeach
+                            @if(($slides[$tab->tab_name] ?? collect())->count() > 1)
+
+                            <button
+                                class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#mainCarousel{{ $key }}"
+                                data-bs-slide="prev"
+                                aria-label="Previous slide">
+
+                                <span class="carousel-control-prev-icon"></span>
+
+                            </button>
+
+                            <button
+                                class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#mainCarousel{{ $key }}"
+                                data-bs-slide="next"
+                                aria-label="Next slide">
+
+                                <span class="carousel-control-next-icon"></span>
+
+                            </button>
+
+                            @endif
 
                         </div>
 
-                        @if(count($slides[$tab->tab_name]) > 1)
-
-                        <button
-                            class="carousel-control-prev"
-                            type="button"
-                            data-bs-target="#mainCarousel{{ $key }}"
-                            data-bs-slide="prev">
-
-                            <span class="carousel-control-prev-icon"></span>
-
-                        </button>
-
-                        <button
-                            class="carousel-control-next"
-                            type="button"
-                            data-bs-target="#mainCarousel{{ $key }}"
-                            data-bs-slide="next">
-
-                            <span class="carousel-control-next-icon"></span>
-
-                        </button>
-
-                        @endif
-
                     </div>
 
-                </div>
+                    @endforeach
 
-                @endforeach
+                </div>
 
             </div>
 
         </div>
 
     </div>
-
-</div>
-
 
 </div>
 

@@ -7,12 +7,12 @@ I spent approximately 8–10 hours completing the coding test, including databas
 If I had more time, I would enhance the solution by:
 
 * Implementing image upload functionality instead of manually entering image paths.
-* Adding server-side and client-side validation with custom error messages.
-* Writing unit and feature tests.
-* Improving the UI/UX to match the design more closely.
+* Enhancing validation with custom validation rules and user-friendly error messages.
+* Writing unit and feature tests to improve reliability and maintainability.
+* Improving the UI/UX to more closely match the provided design.
 * Adding pagination and search functionality to the CRUD section.
 * Implementing AJAX-based operations for a smoother user experience.
-* Optimizing image loading and application performance.
+* Optimizing image loading and overall application performance.
 
 ---
 
@@ -28,7 +28,7 @@ When investigating a performance issue in production, I follow a structured appr
 6. Check external API calls and third-party integrations for latency issues.
 7. Implement fixes, perform testing, and monitor the application after deployment.
 
-Yes, I have worked on production performance issues involving slow database queries, inefficient Eloquent relationships, and missing database indexes. By optimizing queries, reducing unnecessary database calls, and implementing indexing strategies, I was able to improve application response times significantly.
+During my projects, I have encountered performance issues related to database queries and page load times. I addressed them by optimizing queries, reducing unnecessary database calls, and improving frontend asset loading, which helped improve overall application performance.
 
 ---
 
@@ -40,7 +40,7 @@ Yes, I have worked on production performance issues involving slow database quer
   "education": "Master of Computer Science",
   "role": "Full Stack Developer",
   "experience": "5+ Years",
-  "skills": [
+  "technicalSkills": [
     "PHP",
     "Laravel",
     "MySQL",
@@ -56,8 +56,13 @@ Yes, I have worked on production performance issues involving slow database quer
     "Problem Solving",
     "Adaptability",
     "Continuous Learning",
-    "Teamwork"
+    "Team Collaboration"
   ],
-  "careerGoal": "To build scalable and maintainable web applications while continuously improving my technical and professional skills."
+  "interests": [
+    "Web Development",
+    "Software Architecture",
+    "Performance Optimization"
+  ],
+  "careerGoal": "To build scalable, maintainable, and user-focused web applications while continuously expanding my technical expertise."
 }
 ```

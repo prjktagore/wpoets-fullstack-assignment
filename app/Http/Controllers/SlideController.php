@@ -9,16 +9,21 @@ class SlideController extends Controller
 {
     public function frontend()
     {
-        $tabs = Slide::select('tab_name')->distinct()->get();
+        $tabs = Slide::select('tab_name')
+            ->distinct()
+            ->orderBy('tab_name')
+            ->get();
 
-        $slides = Slide::all()->groupBy('tab_name');
+        $slides = Slide::orderBy('id')
+            ->get()
+            ->groupBy('tab_name');
 
         return view('frontend', compact('tabs', 'slides'));
     }
 
     public function index()
     {
-        $slides = Slide::all();
+        $slides = Slide::latest()->get();
 
         return view('slides.index', compact('slides'));
     }
@@ -30,14 +35,14 @@ class SlideController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'tab_name' => 'required',
-            'title' => 'required',
-            'description' => 'required',
-            'image' => 'required'
+        $validated = $request->validate([
+            'tab_name' => 'required|string|max:255',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'required|string|max:255',
         ]);
 
-        Slide::create($request->all());
+        Slide::create($validated);
 
         return redirect()
             ->route('slides.index')
@@ -51,14 +56,14 @@ class SlideController extends Controller
 
     public function update(Request $request, Slide $slide)
     {
-        $request->validate([
-            'tab_name' => 'required',
-            'title' => 'required',
-            'description' => 'required',
-            'image' => 'required'
+        $validated = $request->validate([
+            'tab_name' => 'required|string|max:255',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'image' => 'required|string|max:255',
         ]);
 
-        $slide->update($request->all());
+        $slide->update($validated);
 
         return redirect()
             ->route('slides.index')
